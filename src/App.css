@@ -588,6 +588,50 @@ button {
   font-weight: 700;
 }
 
+#lowmarks,
+#midmarks,
+#highmarks {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.6;
+  transition: 0.3s ease;
+}
+
+
+#lowmarks {
+  color: #ff6b6b;
+  background: rgba(255, 75, 75, 0.10);
+  border: 1px solid rgba(255, 75, 75, 0.4);
+  box-shadow: 0 0 15px rgba(255, 75, 75, 0.08);
+}
+
+
+#midmarks {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.10);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  box-shadow: 0 0 15px rgba(255, 209, 102, 0.08);
+}
+
+
+#highmarks {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.10);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.12);
+}
+
+#lowmarks:hover,
+#midmarks:hover,
+#highmarks:hover {
+  transform: translateY(-3px);
+}
+
+
 @media (max-width: 800px) {
   .pricing-container {
     grid-template-columns: repeat(2, 1fr);

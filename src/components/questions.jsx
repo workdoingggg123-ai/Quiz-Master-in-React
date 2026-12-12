@@ -1,12 +1,19 @@
 import CreateQuestions from "../questions";
+import checkans from "./checkans";
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import LanguageLogo from "../languagelogo";
+
+function Displayresult() {
+  const Categoryans = checkans();
+  const navigate = useNavigate();
+}
 function Questions() {
   const categories = CreateQuestions();
 
   const location = useLocation();
   const navigate = useNavigate();
+ 
 
   const [questionIndex, setQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -32,6 +39,9 @@ function Questions() {
         },
       });
     }
+    // if (selectedOption != currentQuestion.answer) {
+    //   setlocalstorage();
+    // }
   }, [questionIndex, currentCategory, navigate]);
 
   if (!currentCategory) return null;
@@ -39,7 +49,13 @@ function Questions() {
   if (questionIndex >= currentCategory.questions.length) {
     return null;
   }
+  function setlocalstorage() {
+    let wrongans = JSON.parse(localStorage.getItem("wrong")) || [];
 
+     wrongans.push(currentQuestion.id);
+
+    localStorage.setItem("wrong", JSON.stringify(wrongans));
+  }
   const currentQuestion = currentCategory.questions[questionIndex];
 
   return (
@@ -54,13 +70,13 @@ function Questions() {
             <p>Total Questions: {currentCategory.questions.length}</p>
             <p className={`difficulty ${currentQuestion.level.toLowerCase()}`}>
               Type: {currentQuestion.level}
-             </p>
+            </p>
           </div>
 
           <div className="question-list">
             <div className="question-item">
               <h3>
-                {questionIndex+1}. {currentQuestion.question}
+                {questionIndex + 1}. {currentQuestion.question}
               </h3>
 
               <ul>
@@ -72,7 +88,6 @@ function Questions() {
                   >
                     <span>{String.fromCharCode(65 + index)}.</span>
                     {option}
-                    {console.log(score)}
                   </li>
                 ))}
               </ul>

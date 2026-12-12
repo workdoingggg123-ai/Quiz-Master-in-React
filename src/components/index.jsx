@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const confetti = Array.from({ length: 95 }, (_, i) => ({
   left: `${(i * 37 + 7) % 100}%`,
-  top: `${(i * 61 + 11) % 100}%`,
+  top: `${(i * 30 + 11) % 100}%`,
   delay: `${(i % 13) * -0.7}s`,
   duration: `${7 + (i % 8)}s`,
   rotate: `${(i * 47) % 180}deg`,
@@ -16,7 +16,7 @@ export default function IntroPage() {
   return (
     <main className="intro-page">
       <header className="intro-nav">
-        <a className="brand" href="/" aria-label="Quiz Master home">
+        <a className="brand" aria-label="Quiz Master home">
           <span className="brand-mark">✦</span>
           <span>Quiz Master</span>
         </a>
@@ -28,7 +28,7 @@ export default function IntroPage() {
         </nav>
 
         <div className="nav-actions">
-          <a className="nav-open" >Open web app <span>↗</span></a>
+          <a className="nav-open" href="/choices">Open web app <span>↗</span></a>
           <a className="nav-download" >Get started <span>↓</span></a>
         </div>
       </header>
