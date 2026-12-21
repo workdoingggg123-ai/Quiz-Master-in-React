@@ -7,7 +7,7 @@ function UserChoice(){
   const navigate = useNavigate();
 
   function handleChoice(category) {
-    navigate("/questions", {
+    navigate("/loading", {
       state: { category: category }
     });
   }

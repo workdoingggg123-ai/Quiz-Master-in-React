@@ -4,21 +4,38 @@ import background from "./assets/background.png";
 import CompleteBoard from "./components/completeboard";
 import Packages from "./components/money";
 import IntroPage from "./components";
+import ProtectedRoute from "./components/protectedroute";
+import Login from "./components/loginpage/login";
 import "devicon/devicon.min.css";
 import "./App.css";
 import { Routes, Route } from "react-router-dom";
-
+import NotFound from "./components/loginpage/NotFound";
+import InvalidCredentials from "./components/NotUser";
+import SuccessLogin from "./components/loginpage/sucesslogin";
+import QuestionsPreparing from "./components/questionsperparing";
+import Signup from "./components/loginpage/signup";
 function App() {
 
   return (
 
     <>
     <Routes>
-  <Route path="/" element={<IntroPage/>} />
-  <Route path="/choices" element={<UserChoice/>}/>
+
+          <Route element={<ProtectedRoute />}>
+      <Route path="/choices" element={<UserChoice/>}/>
   <Route path="/questions" element={<Questions />} />
-  <Route path="/offers" element  = {<Packages/>}/>
+  <Route path="/sucesslogin" element = {<SuccessLogin/>}></Route>
+    <Route path="/invalid" element= {<InvalidCredentials/>}></Route>
   <Route path="/results" element={<CompleteBoard />} />
+  
+      </Route>
+  <Route path="/" element={<IntroPage/>} />
+  <Route path="*" element ={<NotFound/>}/>
+  <Route path= "/signup" element = {<Signup/>}/>
+   <Route path="/login" element = {<Login/>}/> 
+   <Route path="/offers" element  = {<Packages/>}/>
+  <Route path="/loading" element = {<QuestionsPreparing/>}></Route>
+   
 </Routes>
    <main className="app-background">
             <img id="img" src={background} alt="Background" />

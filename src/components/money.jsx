@@ -1,10 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 
 function Packages() {
-  const [selectedPlan, setSelectedPlan] = useState("Pro");
+  const navigate = useNavigate() ; 
+ 
 
   const packages = [
     {
@@ -48,9 +50,10 @@ function Packages() {
   ];
 
   function handlePurchase(plan) {
-    setSelectedPlan(plan);
     alert(`${plan} package selected!`);
-    localStorage.setItem("Plan set" , selectedPlan)
+    localStorage.setItem("Plan set" , plan);
+    navigate(-1); 
+    
   }
 
   return (
@@ -89,7 +92,8 @@ function Packages() {
 
             <button
               className="purchase-btn"
-              onClick={() => handlePurchase(plan.name)}
+              onClick={() => handlePurchase(plan.name)
+              }
             >
               {plan.name === "Free" ? "Get Started" : "Buy Package"}
             </button>

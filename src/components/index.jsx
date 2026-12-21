@@ -1,6 +1,7 @@
 import "./intro.css";
 import { Link } from "react-router-dom";
 
+
 const confetti = Array.from({ length: 95 }, (_, i) => ({
   left: `${(i * 37 + 7) % 100}%`,
   top: `${(i * 61 + 11) % 100}%`,
@@ -13,6 +14,7 @@ const confetti = Array.from({ length: 95 }, (_, i) => ({
 }));
 
 export default function IntroPage() {
+  const SelectedPlan = localStorage.getItem("Plan set") || "Free";
   return (
     <main className="intro-page">
       <header className="intro-nav">
@@ -28,8 +30,7 @@ export default function IntroPage() {
         </nav>
 
         <div className="nav-actions">
-          <a className="nav-open" >Open web app <span>↗</span></a>
-          <a className="nav-download" >Get started <span>↓</span></a>
+          <Link to = "/login"className="nav-open" >Login<span style={{margin:"10px"}}>↗</span></Link>
         </div>
       </header>
 
@@ -37,6 +38,13 @@ export default function IntroPage() {
         <span className="new-pill">✦ NEW</span>
         <span>Challenge yourself. Learn something new every day.</span>
         <a href="#features">Explore features <span>→</span></a>
+      </div>
+
+
+      <div className="showplan">
+           <span>
+                {SelectedPlan} Plan Activated 
+           </span>
       </div>
 
       <section className="hero" id="about">
