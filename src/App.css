@@ -76,6 +76,33 @@ button {
   color: #e5dcff;
   text-shadow: 0 0 18px rgba(151, 117, 255, 0.3);
 }
+.time {
+  margin-left: auto;
+  padding: 10px 22px;
+  min-width: 105px;
+  text-align: center;
+
+  font-size: 24px;
+  font-weight: 800;
+  font-family: "Outfit", sans-serif;
+  letter-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.12);
+
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 12px;
+
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.15);
+  transition: 0.3s ease;
+}
+
+/* Timer hover */
+.time:hover {
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+  transform: scale(1.04);
+}
 
 /* =========================================
    QUESTION INFORMATION

@@ -25,6 +25,56 @@ const loggedinid = users.length > 0 ? users[0].id : null;
 
   const category = location.state?.category;
 
+
+
+
+  // 
+const [timeLeft, setTimeLeft] = useState(10 * 60);
+useEffect(() => {
+  if (timeLeft === 0) {
+    dispatch(setScoreAction(score));
+
+    dispatch(
+      saveGame({
+        userId: loggedinid,
+        game: {
+          category: currentCategory.name,
+          score: score,
+          total: currentCategory.questions.length,
+          date: new Date().toLocaleDateString(),
+        },
+      })
+    );
+
+    navigate("/results", {
+      state: {
+        score: score,
+        total: currentCategory.questions.length,
+      },
+      replace: true,
+    });
+  }
+}, [timeLeft]);
+useEffect(() => {
+  if (timeLeft <= 0) {
+    console.log("Time's up!");
+    return;
+  }
+
+  const timer = setInterval(() => {
+    setTimeLeft((prev) => prev - 1);
+  }, 1000);
+
+  return () => clearInterval(timer);
+}, [timeLeft]);
+
+const formattedMinutes = String(
+  Math.floor(timeLeft / 60)
+).padStart(2, "0");
+
+const formattedSeconds = String(
+  timeLeft % 60
+).padStart(2, "0");
   const currentCategory = categories.find((cat) => cat.name === category);
 
   const dispatch = useDispatch(); 
@@ -49,6 +99,7 @@ const loggedinid = users.length > 0 ? users[0].id : null;
             <div className="category-heading">
               <LanguageLogo language={currentCategory.name} />
               <h2>{currentCategory.name}</h2>
+              <h4 className="time">{formattedMinutes}:{formattedSeconds}</h4>
             
               <div className="exit" >
                 <button className="exitbtn" onClick={()=>{
@@ -97,7 +148,6 @@ const loggedinid = users.length > 0 ? users[0].id : null;
                     >
                       <span>{String.fromCharCode(65 + index)}.</span>
                       {option}
-                      {console.log(score)}
                     </li>
                   ))}
                 </ul>
