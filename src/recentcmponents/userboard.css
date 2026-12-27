@@ -1,0 +1,209 @@
+
+.userboard {
+  min-height: 100vh;
+  padding: 40px 7%;
+  background: #080d1b;
+  color: white;
+  font-family: "Outfit", sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.welcome-text {
+  color: #00d6c0;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-header h1 {
+  font-size: 36px;
+  margin: 8px 0;
+}
+
+.dashboard-header p {
+  color: #8993a9;
+}
+.side{
+  display: flex ; 
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+.user-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #00d6c0, #6555ff);
+}
+
+/* loggedourt */
+
+.homebtn{
+  padding: 5px;
+   padding: 14px 38px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7048ff, #a044ff);
+  color: white;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(112, 72, 255, 0.3);
+  transition: all 0.3s ease;
+
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 45px;
+}
+.startbutton {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.startbutton button {
+  padding: 14px 38px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7048ff, #a044ff);
+  color: white;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(112, 72, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.startbutton button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(112, 72, 255, 0.5);
+  background: linear-gradient(135deg, #825eff, #b45aff);
+}
+
+.startbutton button:active {
+  transform: scale(0.96);
+}
+.stat-card {
+  padding: 25px;
+  border: 1px solid #202b43;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #151f35, #0d1425);
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  border-color: #00d6c0;
+  box-shadow: 0 10px 30px #00d6c020;
+}
+
+.stat-card span {
+  color: #9ca9bd;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  margin: 15px 0 5px;
+  color: #00d6c0;
+}
+
+.stat-card p {
+  color: #78869e;
+  font-size: 13px;
+}
+
+.history-section {
+  padding: 28px;
+  border-radius: 18px;
+  background: #111a2c;
+  border: 1px solid #202b43;
+}
+
+.history-heading {
+  margin-bottom: 25px;
+}
+
+.history-heading h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.history-heading p {
+  color: #8993a9;
+}
+
+.history-table {
+  width: 100%;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+  gap: 15px;
+  align-items: center;
+  padding: 18px 10px;
+  border-bottom: 1px solid #263149;
+  font-size: 14px;
+}
+
+.history-label {
+  color: #8993a9;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.game-name {
+  font-weight: 600;
+  color: white;
+}
+
+.performance {
+  color: #00d6c0;
+  font-weight: 600;
+}
+
+.game-date {
+  color: #8993a9;
+}
+
+@media (max-width: 700px) {
+  .userboard {
+    padding: 25px 5%;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .history-section {
+    padding: 15px;
+    overflow-x: auto;
+  }
+
+  .history-table {
+    min-width: 550px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 27px;
+  }
+}

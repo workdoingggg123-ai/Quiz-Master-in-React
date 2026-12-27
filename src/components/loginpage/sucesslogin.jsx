@@ -8,7 +8,7 @@ const [numbercount, setNumberCount] = useState(5);
 
 useEffect(() => {
     if (numbercount === 0) {
-        navigate("/choices");
+        navigate("/userboard");
         return;
     }
 

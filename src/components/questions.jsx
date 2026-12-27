@@ -1,10 +1,21 @@
 import CreateQuestions from "../questions";
 import { useState, useEffect } from "react";
+
+import { useDispatch } from "react-redux";
+import {
+  setCategory,
+  setScore as setScoreAction,
+  saveGame,
+} from "../recentcmponents/redux/quizeslice";
+
 import { useNavigate, useLocation } from "react-router-dom";
 import LanguageLogo from "../languagelogo";
+
 function Questions() {
   const categories = CreateQuestions();
+const users = JSON.parse(localStorage.getItem("Users")) || [];
 
+const loggedinid = users.length > 0 ? users[0].id : null;
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -16,91 +27,130 @@ function Questions() {
 
   const currentCategory = categories.find((cat) => cat.name === category);
 
+  const dispatch = useDispatch(); 
+
   useEffect(() => {
     if (!currentCategory) {
       navigate("/", { replace: true });
     }
   }, [currentCategory, navigate]);
 
-  useEffect(() => {
-    if (currentCategory && questionIndex >= currentCategory.questions.length) {
-      navigate("/results", {
-        replace: true,
-        state: {
-          score: score,
-          total: currentCategory.questions.length,
-        },
-      });
-    }
-  }, [questionIndex, currentCategory, navigate]);
-
+ 
   if (!currentCategory) return null;
 
-  if (questionIndex >= currentCategory.questions.length) {
-    return null;
-  }
 
   const currentQuestion = currentCategory.questions[questionIndex];
 
   return (
-    <main>
-      <div className="mainquestion">
-        <div className="category-card">
-          <div className="category-heading">
-            <LanguageLogo language={currentCategory.name} />
-            <h2>{currentCategory.name}</h2>
-          </div>
-          <div className="info-question">
-            <p>Total Questions: {currentCategory.questions.length}</p>
-            <p className={`difficulty ${currentQuestion.level.toLowerCase()}`}>
-              Type: {currentQuestion.level}
-             </p>
-          </div>
+    <>
+      <main>
+        <div className="mainquestion">
+          <div className="category-card">
+            <div className="category-heading">
+              <LanguageLogo language={currentCategory.name} />
+              <h2>{currentCategory.name}</h2>
+            
+              <div className="exit" >
+                <button className="exitbtn" onClick={()=>{
+                          dispatch(
+                        saveGame(
+                          {
+                          userId : loggedinid  ,
+                          game:{
+                          category: currentCategory.name,
+                          score: score,
+                          total: currentCategory.questions.length,
+                          date: new Date().toLocaleDateString(),
+                          exit : true
+                          }
+                        }),
+                      );
+                      navigate("/userboard")
+                }}>Exit Test</button>
+              </div>
 
-          <div className="question-list">
-            <div className="question-item">
-              <h3>
-                {questionIndex+1}. {currentQuestion.question}
-              </h3>
 
-              <ul>
-                {currentQuestion.options.map((option, index) => (
-                  <li
-                    key={index}
-                    className={selectedOption === option ? "Selected" : ""}
-                    onClick={() => setSelectedOption(option)}
-                  >
-                    <span>{String.fromCharCode(65 + index)}.</span>
-                    {option}
-                    {console.log(score)}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="btn">
-              <button
-                disabled={questionIndex < 1}
-                onClick={() => setQuestionIndex((prev) => prev - 1)}
-              >
-                Previous Question
-              </button>
-              <button
-                onClick={() => {
-                  if (selectedOption === currentQuestion.answer) {
-                    setScore((prev) => prev + 1);
-                  }
 
-                  setSelectedOption(null);
-                  setQuestionIndex((prev) => prev + 1);
-                }}
+            <div className="info-question">
+              <p>Total Questions: {currentCategory.questions.length}</p>
+              <p
+                className={`difficulty ${currentQuestion.level.toLowerCase()}`}
               >
-                Next Question
-              </button>
+                Type: {currentQuestion.level}
+              </p>
+            </div>
+
+            <div className="question-list">
+              <div className="question-item">
+                <h3>
+                  {questionIndex + 1}. {currentQuestion.question}
+                </h3>
+
+                <ul>
+                  {currentQuestion.options.map((option, index) => (
+                    <li
+                      key={index}
+                      className={selectedOption === option ? "Selected" : ""}
+                      onClick={() => setSelectedOption(option)}
+                    >
+                      <span>{String.fromCharCode(65 + index)}.</span>
+                      {option}
+                      {console.log(score)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="btn">
+                <button
+                  disabled={questionIndex < 1}
+                  onClick={() => setQuestionIndex((prev) => prev - 1)}
+                >
+                  Previous Question
+                </button>
+                <button
+                  onClick={() => {
+                    const isCorrect = selectedOption === currentQuestion.answer;
+
+                    const finalScore = isCorrect ? score + 1 : score;
+
+                    if (
+                      questionIndex ===
+                      currentCategory.questions.length - 1
+                    ) {
+                      dispatch(setScoreAction(finalScore));
+                      dispatch(
+                        saveGame({
+                          userId: loggedinid,
+                          game:{
+                          category: currentCategory.name,
+                          score: finalScore,
+                          total: currentCategory.questions.length,
+                          date: new Date().toLocaleDateString()
+                        }
+                        }),
+                      );
+                      navigate("/results", {
+                        state: {
+                          score: finalScore,
+                          total: currentCategory.questions.length,
+                        },
+                      });
+                    } else {
+                      setScore(finalScore);
+                      setQuestionIndex((prev) => prev + 1);
+                      setSelectedOption(null);
+                    }
+                  }}
+                >
+                  Next Question
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
 

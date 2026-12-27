@@ -85,7 +85,7 @@ export default function IntroPage() {
           </p>
 
           <div className="hero-buttons">
-            <Link to = "/choices"className="primary-cta" >
+            <Link to = "/login"className="primary-cta" >
               Open web app <span>↗</span>
             </Link>
             <Link to = "/offers" className="secondary-cta" >

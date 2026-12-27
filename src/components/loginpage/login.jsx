@@ -10,40 +10,46 @@ function Login() {
   const [Password , setpassword]  = useState("")
   const [email , setemail] = useState("")
 const navigate = useNavigate()
-
+  
 
 async function CheckInfo(e) {
     e.preventDefault();
+
+    console.log("FORM SUBMITTED");
 
     const AllUsers = JSON.parse(
         localStorage.getItem("Users") || "[]"
     );
 
+    console.log("Users in storage:", AllUsers);
+
     const CurrentUser = AllUsers.find(
-        (user) => user.UserEmail === email
-    ) ; 
+        (user) =>
+            user.UserEmail?.trim().toLowerCase() ===
+            email.trim().toLowerCase()
+    );
+
+    console.log("Found user:", CurrentUser);
 
     if (!CurrentUser) {
-       navigate("/invalid");
+        navigate("/invalid");
         return;
     }
 
-    const  isMatchPassword = await bcrypt.compare(
+    const isMatchPassword = await bcrypt.compare(
         Password,
         CurrentUser.Password
     );
 
+    console.log("Password match:", isMatchPassword);
+
     if (isMatchPassword) {
-
-      localStorage.setItem("isLoggedIn", "true");
-      navigate("/sucesslogin")
-
+        localStorage.setItem("isLoggedIn", "true");
+        navigate("/sucesslogin");
     } else {
         navigate("/invalid");
-        return;
     }
 }
-
 
   return (
     <div className="login-page">
@@ -85,6 +91,7 @@ async function CheckInfo(e) {
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 required
+              
               onChange={(e) => setpassword(e.target.value)}
               />
 

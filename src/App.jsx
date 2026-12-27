@@ -14,24 +14,33 @@ import InvalidCredentials from "./components/NotUser";
 import SuccessLogin from "./components/loginpage/sucesslogin";
 import QuestionsPreparing from "./components/questionsperparing";
 import Signup from "./components/loginpage/signup";
+import UserBoard from "./recentcmponents/userpage";
+
+
 function App() {
 
+  
   return (
 
     <>
+
+
+
+     
+  
     <Routes>
 
           <Route element={<ProtectedRoute />}>
       <Route path="/choices" element={<UserChoice/>}/>
   <Route path="/questions" element={<Questions />} />
   <Route path="/sucesslogin" element = {<SuccessLogin/>}></Route>
-    <Route path="/invalid" element= {<InvalidCredentials/>}></Route>
   <Route path="/results" element={<CompleteBoard />} />
-  
-      </Route>
+  <Route path="/userboard" element= {<UserBoard/>} />
+  </Route>
   <Route path="/" element={<IntroPage/>} />
   <Route path="*" element ={<NotFound/>}/>
   <Route path= "/signup" element = {<Signup/>}/>
+  <Route path="/invalid" element= {<InvalidCredentials/>}></Route>
    <Route path="/login" element = {<Login/>}/> 
    <Route path="/offers" element  = {<Packages/>}/>
   <Route path="/loading" element = {<QuestionsPreparing/>}></Route>
@@ -39,7 +48,9 @@ function App() {
 </Routes>
    <main className="app-background">
             <img id="img" src={background} alt="Background" />
-          </main>
+          </main> 
+          
+
     </>
   );
 }
