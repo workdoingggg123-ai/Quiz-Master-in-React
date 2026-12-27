@@ -1,4 +1,4 @@
- import { useLocation, useNavigate } from "react-router-dom";
+ import { replace, useLocation, useNavigate } from "react-router-dom";
 
 
 function CompleteBoard() {
@@ -29,7 +29,7 @@ function CompleteBoard() {
           </div>
         </div>
 
-        <button onClick={() => navigate("/userboard")}>
+        <button onClick={() => navigate("/userboard" , {replace : true})}>
           Back to Dashboard
         </button>
 

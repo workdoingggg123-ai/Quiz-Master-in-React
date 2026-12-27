@@ -8,7 +8,7 @@ import {
   saveGame,
 } from "../recentcmponents/redux/quizeslice";
 
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, replace } from "react-router-dom";
 import LanguageLogo from "../languagelogo";
 
 function Questions() {
@@ -65,7 +65,8 @@ const loggedinid = users.length > 0 ? users[0].id : null;
                           }
                         }),
                       );
-                      navigate("/userboard")
+                      navigate("/userboard"  ,{replace :true})
+                      
                 }}>Exit Test</button>
               </div>
 
@@ -135,7 +136,8 @@ const loggedinid = users.length > 0 ? users[0].id : null;
                           score: finalScore,
                           total: currentCategory.questions.length,
                         },
-                      });
+                        
+                    replace : true  });
                     } else {
                       setScore(finalScore);
                       setQuestionIndex((prev) => prev + 1);

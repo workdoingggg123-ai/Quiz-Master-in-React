@@ -111,7 +111,8 @@ function UserBoard() {
         </div>
       </div>
       <div className="startbutton">
-        <button onClick={() => navigate("/choices")}>Start Quize</button>
+       <button onClick={() => navigate("/choices", { replace: true })}>Start Quize</button>
+
       </div>
     </div>
   );
