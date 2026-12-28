@@ -57,7 +57,7 @@ useEffect(() => {
 }, [timeLeft]);
 useEffect(() => {
   if (timeLeft <= 0) {
-    console.log("Time's up!");
+    alert("Time is Over ")
     return;
   }
 

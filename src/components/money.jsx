@@ -7,8 +7,7 @@ import { useNavigate } from "react-router-dom";
 function Packages() {
   const navigate = useNavigate() ; 
  
-
-  const packages = [
+  const mypackages = [
     {
       name: "Free",
       price: "₹0",
@@ -49,12 +48,24 @@ function Packages() {
     },
   ];
 
-  function handlePurchase(plan) {
-    alert(`${plan} package selected!`);
-    localStorage.setItem("Plan set" , plan);
-    navigate(-1); 
-    
+
+  function getPlanPrice(planName) {
+  const matchedPlan = mypackages.find((plan) => plan.name === planName);
+  return matchedPlan ? matchedPlan.price : null;
+}
+
+  function handlePurchase(planname) {
+    alert(`${planname} package selected!`);
+    localStorage.setItem("Plan set" , planname);
+        navigate("/payment", {
+      state: {
+        plan: planname,
+        price: getPlanPrice(planname)
+      }
+    })
   }
+
+    
 
   return (
     <main className="pricing-page">
@@ -69,7 +80,7 @@ function Packages() {
 
       <section className="pricing-container">
 
-        {packages.map((plan) => (
+        {mypackages.map((plan) => (
           <article
             className={`pricing-card ${plan.popular ? "popular" : ""}`}
             key={plan.name}
@@ -118,6 +129,7 @@ function Packages() {
 
     </main>
   );
-}
+
+  }
 
 export default Packages;
